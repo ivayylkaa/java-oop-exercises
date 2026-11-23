@@ -1,21 +1,11 @@
 public class Main {
     public static void main(String[] args) {
-    Student student=new Student();
-    Student student2=new Student();
-    Student student3=new Student();
+    Student student=new Student("Gabi",18);
+    Student student2=new Student("Ivan", -5);
 
-    student3.name="Georgi";
-    student3.age=15;
-    student2.name="Ivana";
-    student2.age=20;
-    student.name="Gabi";
-    student.age=18;
-   
-    student3.birthday();
-    student3.birthday();
-    student3.birthday();
+    //System.out.println(student.name); throws error because name is private
 
-    System.out.println(student3.getInfo());
-    System.out.println(student3.isAdult());
+    System.out.println(student);
+    System.out.println(student2);
     }
 }

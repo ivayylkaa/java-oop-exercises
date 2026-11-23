@@ -1,21 +1,41 @@
 public class Student {
-    String name;
-    int age;
+    private String name;
+    private int age;
 
-
-    // Защо не е static: static значи "принадлежи на класа, не на обект". 
-    // name и age са различни за всеки студент. 
-    // Статичният метод не знае за кой студент става дума, затова не може да ги прочете.
-
-   String getInfo(){
-        return "Name is "+name+" age is "+age;
+    public Student(String name, int age) {
+        this.name = name;
+        setAge(age);
     }
 
-    boolean isAdult(){
-     return age>=18;
+    public String getName() {
+        return name;
     }
 
-    void birthday(){
-         age++;
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+
+        if (age <= 0) {
+           throw new IllegalArgumentException("Invalid age");
+        } else {
+            this.age = age;
+        }
+
+    }
+
+    @Override
+    public String toString() {
+        return "Name is " + name + " age is " + age;
+    }
+
+
+    public boolean isAdult() {
+        return age >= 18;
+    }
+
+    public void birthday() {
+        age++;
     }
 }
